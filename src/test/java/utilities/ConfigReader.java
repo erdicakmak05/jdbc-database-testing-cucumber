@@ -9,7 +9,7 @@ public class ConfigReader {
     public static Properties properties;
 
     static {
-        String path = "src/configuration.properties";
+        String path = "configuration.properties";
 
         try {
             FileInputStream fis = new FileInputStream(path);
@@ -25,8 +25,11 @@ public class ConfigReader {
 
     }
 
-    public static String getProperty(String key){
-
+    public static String getProperty(String key) {
+        String systemProp = System.getProperty(key);
+        if (systemProp != null) {
+            return systemProp;
+        }
         return properties.getProperty(key);
     }
 

@@ -1,6 +1,6 @@
-Feature: US1004 Kullanici kayitlari update eder
+Feature: US1004 User updates records
 
-  Scenario: TC04 Kullanici IDHotel degeri verilen Email'i Update edebilmeli
+  Scenario: TC04 User should be able to update the Email of a record with given IDHotel value
 
-    Given kullanici DBUtil ile HMC veri tabanina baglanir
-    Then tHOTEL tablosunda IDHotel degeri 1016 olan kaydin Email bilgisini "sizoldunuz@gmail.com" yapar
+    Given user connects to HMC database using DBUtil
+    Then updates the Email of the record with IDHotel value 1016 to "sizoldunuz@gmail.com" in tHOTEL table

@@ -9,52 +9,52 @@ import java.sql.SQLException;
 
 public class DBUtillStepDefinitions {
 
-    @Given("kullanici DBUtil ile HMC veri tabanina baglanir")
-    public void kullanici_db_util_ile_hmc_veri_tabanina_baglanir() {
+    @Given("user connects to HMC database using DBUtil")
+    public void user_connects_to_hmc_database_using_dbutil() {
         DBUtils.getConnection();
     }
-    @Given("kullanici DBUtil ile {string} tablosundaki {string} verilerini alir")
-    public void kullanici_db_util_ile_tablosundaki_verilerini_alir(String table, String field) {
+    @Given("user retrieves {string} data from {string} table using DBUtil")
+    public void user_retrieves_data_from_table_using_dbutil(String field, String table) {
         // SELECT field FROM table;
         String readQuery="SELECT "+field+" FROM " + table;
         DBUtils.executeQuery(readQuery);
 
     }
-    @Given("kullanici DBUtil ile {string} sutunundaki verileri okur")
-    public void kullanici_db_util_ile_sutunundaki_verileri_okur(String field) throws SQLException {
+    @Given("user reads data in {string} column using DBUtil")
+    public void user_reads_data_in_column_using_dbutil(String field) throws SQLException {
 
         DBUtils.getResultset().first();
 
     }
-    @Given("DBUtil ile tum {string} degerlerini sira numarasi ile yazdirir")
-    public void db_util_ile_tum_degerlerini_sira_numarasi_ile_yazdirir(String field) throws Exception {
+    @Given("prints all {string} values with row number using DBUtil")
+    public void prints_all_values_with_row_number_using_dbutil(String field) throws Exception {
 
-        int satirSayisi=DBUtils.getRowCount();
+        int rowCount=DBUtils.getRowCount();
         DBUtils.getResultset().first();
-        int siraNo=1;
+        int rowNumber=1;
 
-        for (int i=1 ; i<satirSayisi ; i++){
-            System.out.println(siraNo + ".ci satirdaki "+field+": " + DBUtils.getResultset().getString(field));
+        for (int i=1 ; i<rowCount ; i++){
+            System.out.println(rowNumber + ".ci satirdaki "+field+": " + DBUtils.getResultset().getString(field));
             DBUtils.getResultset().next();
-            siraNo++;
+            rowNumber++;
         }
 
     }
-    @Then("DBUtill ile {int}. {string} in {int} oldugunu test eder")
-    public void db_utill_ile_in_oldugunu_test_eder(Integer siraNo, String field, Integer expectedPrice) throws SQLException {
+    @Then("verifies that the {int}. {string} is {int} using DBUtil")
+    public void verifies_that_the_value_is_expected_using_dbutil(Integer rowNumber, String field, Integer expectedPrice) throws SQLException {
 
-        DBUtils.getResultset().absolute(siraNo);
+        DBUtils.getResultset().absolute(rowNumber);
         double actualPrice=DBUtils.getResultset().getDouble(field);
         Assert.assertTrue(actualPrice==expectedPrice);
 
     }
 
 
-    @Then("tHOTEL tablosunda IDHotel degeri {int} olan kaydin Email bilgisini {string} yapar")
-    public void thotelTablosundaIDHotelDegeriOlanKaydinEmailBilgisiniYapar(int IDHotel, String yeniEmail) {
+    @Then("updates the Email of the record with IDHotel value {int} to {string} in tHOTEL table")
+    public void updates_the_email_of_the_record_with_idhotel_value_to_in_thotel_table(int IDHotel, String newEmail) {
 
         // UPDATE Email FROM tHOTEL WHERE IDHotel='1016';
-        String updateQuery="UPDATE tHOTEL  SET Email='"+yeniEmail+"'  WHERE IDHotel='"+IDHotel+"';";
+        String updateQuery="UPDATE tHOTEL  SET Email='"+newEmail+"'  WHERE IDHotel='"+IDHotel+"';";
         DBUtils.executeQuery(updateQuery);
 
     }

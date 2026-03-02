@@ -1,9 +1,9 @@
 
-Feature: US1001 Kullanici Database'e baglanip read yapabilir
+Feature: US1001 User can connect to database and perform read operations
   @not
-  Scenario: TC01 kullanici database baglanip istediği verileri okuyabilmeli
+  Scenario: TC01 User should be able to connect to database and read desired data
 
-    Given kullanici HMC veri tabanina baglanir
-    And kullanici "tHOTELROOM" tablosundaki "Price" verilerini alir
+    Given user connects to HMC database
+    And user retrieves "Price" data from "tHOTELROOM" table
     # SELECT Price FROM tHOTELROOM
-    And kullanici "Price" sutunundaki verileri okur
+    And user reads data in "Price" column

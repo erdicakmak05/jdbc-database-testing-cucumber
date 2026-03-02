@@ -1,11 +1,11 @@
-Feature: US1002 Kullanici DBUtill ile database'e baglanip istedigi field bilgilerini okur
+Feature: US1002 User connects to database using DBUtil and reads desired field information
 
 
-  Scenario: TC02 kullanici tablo ve field ismi ile sorgu yapabilmeli
+  Scenario: TC02 User should be able to query with table and field name
 
 
-    Given kullanici DBUtil ile HMC veri tabanina baglanir
-    And kullanici DBUtil ile "tHOTELROOM" tablosundaki "Price" verilerini alir
-    And kullanici DBUtil ile "Price" sutunundaki verileri okur
-    And DBUtil ile tum "Price" degerlerini sira numarasi ile yazdirir
-    Then DBUtill ile 4. "Price" in 425 oldugunu test eder
+    Given user connects to HMC database using DBUtil
+    And user retrieves "Price" data from "tHOTELROOM" table using DBUtil
+    And user reads data in "Price" column using DBUtil
+    And prints all "Price" values with row number using DBUtil
+    Then verifies that the 4. "Price" is 425 using DBUtil
